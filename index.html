@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ECV Detailing — The Round Sheet · Mobile Valeting, Edinburgh &amp; the Lothians (Preview)</title>
+<meta name="description" content="Unofficial preview concept by Amity Luna Studio for Edinburgh Car Valeting and ECV Detailing — mobile valeting and detailing across Edinburgh and the Lothians.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Space+Mono:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e7;
+  --paper-2:#efe8d8;
+  --ink:#16335c;
+  --biro:#1d5fa8;
+  --biro-soft:rgba(29,95,168,.16);
+  --red:#cf3a1c;
+  --pencil:#5a6472;
+  --line:rgba(22,51,92,.14);
+  --card:#fffdf7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Archivo",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(to bottom, transparent 0 31px, rgba(29,95,168,.055) 31px 32px);
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto;position:relative;z-index:1}
+.mono{font-family:"Space Mono",monospace}
+.pen{font-family:"Caveat",cursive;color:var(--red)}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,241,231,.92);backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--ink);
+}
+.hd{display:flex;align-items:center;gap:12px;padding:10px 0}
+.hd .logo{width:44px;height:44px;object-fit:contain;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:3px}
+.hd .who{line-height:1.05}
+.hd .who b{font-weight:900;letter-spacing:.02em;font-size:17px;display:block}
+.hd .who span{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--pencil);letter-spacing:.04em}
+.hd .call{
+  margin-left:auto;text-decoration:none;font-weight:800;font-size:14px;
+  background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;
+  box-shadow:3px 3px 0 var(--red);transition:transform .15s ease, box-shadow .15s ease;white-space:nowrap;
+}
+.hd .call:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--red)}
+
+/* ---------- notice ---------- */
+.notice{
+  background:var(--ink);color:#e9eefb;font-family:"Space Mono",monospace;
+  font-size:11.5px;line-height:1.55;padding:9px 14px;text-align:center;position:relative;z-index:1;
+}
+.notice b{color:#fff}
+
+/* ---------- hero ---------- */
+.hero{padding:38px 0 8px;position:relative}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-family:"Space Mono",monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--biro);
+  border:1.5px solid var(--biro);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.5);
+}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+h1{
+  font-size:clamp(52px,13.5vw,118px);line-height:.92;font-weight:900;letter-spacing:-.015em;
+  margin:18px 0 6px;text-transform:uppercase;
+}
+h1 .thin{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+h1 .penline{
+  display:block;font-family:"Caveat",cursive;text-transform:none;font-weight:700;
+  color:var(--red);font-size:clamp(30px,7.5vw,58px);letter-spacing:0;margin-top:10px;
+  transform:rotate(-1.6deg);transform-origin:left center;
+}
+.lede{font-size:clamp(16px,4.4vw,20px);line-height:1.5;max-width:34ch;margin-top:14px;color:#2c3e5d}
+.lede b{color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.fact{
+  font-family:"Space Mono",monospace;font-size:12px;background:var(--card);
+  border:1.5px solid var(--ink);border-radius:6px;padding:8px 11px;box-shadow:2.5px 2.5px 0 var(--biro-soft);
+}
+.fact b{color:var(--red)}
+.hero-photo{
+  border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:8px 8px 0 var(--biro-soft);position:relative;
+}
+.hero-photo img{width:100%;height:auto}
+.hero-photo figcaption{
+  font-family:"Space Mono",monospace;font-size:11px;color:var(--pencil);
+  padding:9px 13px;border-top:1.5px dashed var(--line);background:var(--card);
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.hero-photo figcaption .pen{font-size:16px;color:var(--red)}
+
+/* ---------- round map ---------- */
+.mapcard{
+  margin-top:26px;background:var(--ink);color:#dbe6f7;border-radius:14px;
+  border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(207,58,28,.25);
+  padding:18px 16px 10px;overflow:hidden;position:relative;
+}
+.mapcard h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.mapcard p{font-family:"Space Mono",monospace;font-size:11.5px;color:#9db8dd;margin-top:4px}
+.mapcard svg{width:100%;height:auto;display:block;margin-top:6px}
+.maproute{
+  fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round;
+  stroke-dasharray:10 7;animation:dashmove 2.6s linear infinite;
+}
+@keyframes dashmove{to{stroke-dashoffset:-68}}
+.mappin{fill:#f6f1e7}
+.mappin-ring{fill:none;stroke:#f6f1e7;stroke-width:1.4;opacity:.65;animation:pulse 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.maplabel{font-family:"Space Mono",monospace;font-size:10.5px;fill:#dbe6f7;letter-spacing:.05em}
+.mapsea{font-family:"Caveat",cursive;font-size:19px;fill:#7fa6d9}
+
+/* ---------- sections ---------- */
+section{padding:44px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(30px,8vw,52px);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+.sec-head .pen{font-size:clamp(22px,6vw,32px);transform:rotate(-1.5deg)}
+.sec-sub{font-family:"Space Mono",monospace;font-size:12.5px;color:var(--pencil);max-width:56ch;line-height:1.6}
+
+/* ---------- the round (spine + stops) ---------- */
+.round{position:relative;margin-top:26px}
+.spine{position:absolute;left:27px;top:6px;bottom:6px;width:6px;z-index:0}
+.spine svg{height:100%;width:6px;display:block}
+.spine .track{stroke:var(--biro-soft);stroke-width:4;fill:none}
+.spine .draw{stroke:var(--red);stroke-width:4;fill:none;stroke-linecap:round}
+.stop{
+  position:relative;z-index:1;display:grid;grid-template-columns:56px 1fr;gap:16px;
+  padding:20px 0 26px;opacity:0;transform:translateY(26px);
+}
+.stop .num{position:relative;width:56px;height:56px;flex:none}
+.stop .num svg{position:absolute;inset:0;width:56px;height:56px;transform:rotate(-8deg)}
+.stop .num .ring{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.stop .num .scribble{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;
+  stroke-dasharray:230;stroke-dashoffset:230;transition:stroke-dashoffset .8s ease .1s}
+.stop.done .num .scribble{stroke-dashoffset:0}
+.stop .num b{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:"Space Mono",monospace;font-size:17px;font-weight:700;
+}
+.stop .card{
+  background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden;
+  box-shadow:6px 6px 0 var(--biro-soft);
+}
+.stop .card .txt{padding:16px 16px 14px}
+.stop .hood{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--biro)}
+.stop h3{font-size:clamp(21px,5.6vw,27px);font-weight:900;line-height:1.05;margin:5px 0 7px}
+.stop p{font-size:14.5px;line-height:1.55;color:#33456a;max-width:52ch}
+.stop .photo{border-top:2px solid var(--ink)}
+.stop .photo img{width:100%;height:auto}
+.stop .photo.tall img{max-height:430px;width:100%;object-fit:cover;object-position:center 30%}
+.photocredit{font-family:"Space Mono",monospace;font-size:11px;color:var(--pencil);margin-top:10px}
+
+/* ---------- services sheet ---------- */
+.sheet{
+  background:var(--card);border:2px solid var(--ink);border-radius:12px;
+  box-shadow:6px 6px 0 var(--biro-soft);padding:8px 18px;margin-top:22px;
+}
+.sheet .row{
+  display:flex;align-items:baseline;gap:14px;padding:13px 2px;
+  border-bottom:1.5px dashed var(--line);
+}
+.sheet .row:last-child{border-bottom:none}
+.sheet .no{font-family:"Space Mono",monospace;font-size:12px;color:var(--red);font-weight:700;min-width:30px}
+.sheet .nm{font-weight:800;font-size:17px}
+.sheet .ds{margin-left:auto;font-family:"Space Mono",monospace;font-size:11.5px;color:var(--pencil);text-align:right}
+.detail-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.detail-duo figure{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;box-shadow:5px 5px 0 var(--biro-soft)}
+.detail-duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.detail-duo figcaption{font-family:"Space Mono",monospace;font-size:11px;color:var(--pencil);padding:8px 11px;border-top:1.5px dashed var(--line);background:var(--card)}
+
+/* ---------- booking ---------- */
+.book{
+  background:var(--ink);color:#e8eefb;border-radius:16px;border:2px solid var(--ink);
+  box-shadow:9px 9px 0 rgba(207,58,28,.3);padding:24px 20px 22px;margin-top:24px;position:relative;overflow:hidden;
+}
+.book::after{
+  content:"ROUND SHEET — ADD A STOP";position:absolute;top:14px;right:-44px;transform:rotate(38deg);
+  background:var(--red);color:#fff;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.14em;
+  padding:5px 52px;
+}
+.book h2{font-size:clamp(28px,7.6vw,44px);font-weight:900;text-transform:uppercase;line-height:.98}
+.book .pen{font-size:clamp(22px,6vw,30px);display:inline-block;transform:rotate(-1.5deg);margin-top:6px}
+.book p.intro{font-size:14.5px;line-height:1.55;color:#b9cbe8;max-width:52ch;margin-top:10px}
+form{margin-top:18px;display:grid;gap:12px}
+label{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9db8dd;display:grid;gap:6px}
+select,input[type=text]{
+  font-family:"Archivo",sans-serif;font-size:16px;font-weight:600;color:var(--ink);
+  background:var(--paper);border:2px solid #0c2242;border-radius:9px;padding:12px 13px;width:100%;
+  appearance:none;-webkit-appearance:none;
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316335c' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.frow{display:grid;gap:12px}
+@media(min-width:640px){.frow{grid-template-columns:1fr 1fr}}
+.ticket{
+  display:none;background:var(--paper);color:var(--ink);border-radius:12px;
+  border:2px dashed var(--ink);padding:16px;margin-top:4px;
+}
+.ticket.show{display:block;animation:ticketin .45s ease both}
+@keyframes ticketin{from{opacity:0;transform:translateY(10px) rotate(-.6deg)}to{opacity:1;transform:none}}
+.ticket .t-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1.5px dashed var(--line);padding-bottom:9px}
+.ticket .t-head b{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.08em}
+.ticket .t-head span{font-family:"Caveat",cursive;color:var(--red);font-size:20px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin-top:11px;font-size:14.5px}
+.ticket dt{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--pencil);padding-top:2px}
+.ticket dd{font-weight:700}
+.ticket .t-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.btn{
+  text-decoration:none;font-weight:800;font-size:15px;border-radius:999px;padding:12px 20px;
+  display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);
+}
+.btn.wa{background:#1faa55;color:#fff;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.btn.tel{background:var(--paper);color:var(--ink)}
+.btn.big{
+  background:var(--red);color:#fff;justify-self:start;box-shadow:4px 4px 0 rgba(0,0,0,.35);
+  font-size:16px;cursor:pointer;font-family:"Archivo",sans-serif;
+}
+.area-note{
+  display:none;background:#fff3cd;border:1.5px solid #b98a1c;color:#5c4303;
+  border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;
+}
+.area-note.show{display:block}
+.area-note b{font-weight:800}
+
+/* ---------- hours / visit ---------- */
+.visit{display:grid;gap:16px;margin-top:22px}
+@media(min-width:760px){.visit{grid-template-columns:1fr 1fr}}
+.vcard{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--biro-soft);padding:18px}
+.vcard h3{font-size:19px;font-weight:900;text-transform:uppercase;margin-bottom:10px}
+.vcard .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1.5px dashed var(--line);font-size:14.5px}
+.vcard .row:last-child{border-bottom:none}
+.vcard .row b{font-weight:800}
+.vcard .row span{font-family:"Space Mono",monospace;font-size:13px}
+.vcard .row .closed{color:var(--red);font-weight:700}
+.vcard p{font-size:14.5px;line-height:1.6;color:#33456a}
+.vcard .big{font-size:19px;font-weight:800;color:var(--ink);line-height:1.35}
+.vcard a{color:var(--biro);font-weight:700}
+
+/* ---------- footer ---------- */
+footer{margin-top:52px;border-top:2px solid var(--ink);padding:22px 0 34px;position:relative;z-index:1}
+footer .notice2{font-family:"Space Mono",monospace;font-size:11.5px;line-height:1.6;color:var(--pencil);max-width:70ch}
+footer .credit{margin-top:12px;font-family:"Caveat",cursive;font-size:21px;color:var(--red)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <img class="logo" src="assets/logo.jpg" alt="Edinburgh Car Valeting logo">
+    <div class="who">
+      <b>ECV DETAILING</b>
+      <span>EDINBURGH CAR VALETING · MOBILE</span>
+    </div>
+    <a class="call" href="tel:+447864859830">☎ 07864 859830</a>
+  </div>
+</header>
+
+<div class="notice">Unofficial preview concept — made by <b>Amity Luna Studio</b> to show ECV Detailing what's possible. <b>Not the business's official website.</b></div>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="kicker">Mobile valeting &amp; detailing · Edinburgh &amp; the Lothians</span>
+    <h1>The round<span class="thin">sheet.</span><span class="penline">every car, on the sheet, gets the visit.</span></h1>
+    <p class="lede">Edinburgh Car Valeting works the city like a round — <b>one sheet, a route across Edinburgh and the Lothians</b>, and the van stops where the cars are: your home, your workplace, wherever you leave it. No plugs, no hoses — they bring their own water and power.</p>
+    <div class="facts">
+      <span class="fact"><b>5.0 ★</b> · 208 reviews on Google</span>
+      <span class="fact">Fully mobile — own water &amp; power</span>
+      <span class="fact">Detailing studio in <b>Stockbridge</b></span>
+      <span class="fact">Fully insured &amp; trained team</span>
+    </div>
+    <figure class="hero-photo">
+      <img src="assets/hero.jpg" alt="A red Ferrari gleaming inside the ECV detailing studio after a detail">
+      <figcaption><span>Fresh off the sheet — a Ferrari detailed at the Stockbridge studio.</span><span class="pen">showroom condition, as promised ↓</span></figcaption>
+    </figure>
+
+    <div class="mapcard" aria-label="Stylised map of the ECV round across Edinburgh">
+      <h2>The round, mapped</h2>
+      <p>Base: 40 Comely Bank Row, Stockbridge — out across the city, every day but Sunday.</p>
+      <svg viewBox="0 0 360 210" role="img" aria-label="Stylised route map of Edinburgh and the Lothians">
+        <path d="M0,26 Q60,14 120,24 T240,20 T360,26 L360,0 L0,0 Z" fill="#1d5fa8" opacity=".55"/>
+        <text class="mapsea" x="14" y="44">the Firth of Forth →</text>
+        <path d="M20,150 Q70,110 120,128 T230,120 Q300,112 344,140 L344,210 L20,210 Z" fill="#1d5fa8" opacity=".28"/>
+        <path class="maproute" d="M52,96 C86,74 108,84 138,72 C168,60 188,84 214,78 C244,71 262,96 292,92 C312,89 326,102 338,96"/>
+        <g>
+          <circle class="mappin-ring" cx="52" cy="96" r="9"/><circle class="mappin" cx="52" cy="96" r="4.5"/>
+          <text class="maplabel" x="30" y="118">STOCKBRIDGE</text>
+          <circle class="mappin-ring" cx="138" cy="72" r="9"/><circle class="mappin" cx="138" cy="72" r="4.5"/>
+          <text class="maplabel" x="112" y="58">NEW TOWN</text>
+          <circle class="mappin-ring" cx="214" cy="78" r="9"/><circle class="mappin" cx="214" cy="78" r="4.5"/>
+          <text class="maplabel" x="196" y="64">LEITH</text>
+          <circle class="mappin-ring" cx="292" cy="92" r="9"/><circle class="mappin" cx="292" cy="92" r="4.5"/>
+          <text class="maplabel" x="258" y="118">PORTOBELLO</text>
+          <circle class="mappin-ring" cx="120" cy="150" r="9"/><circle class="mappin" cx="120" cy="150" r="4.5"/>
+          <text class="maplabel" x="66" y="172">MORNINGSIDE</text>
+          <circle class="mappin-ring" cx="52" cy="150" r="9"/><circle class="mappin" cx="52" cy="150" r="4.5"/>
+          <text class="maplabel" x="14" y="172">CORSTORPHINE</text>
+        </g>
+        <text class="maplabel" x="238" y="196">+ THE LOTHIANS</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- THE ROUND -->
+  <section id="round">
+    <div class="sec-head">
+      <h2>Follow the round</h2>
+      <span class="pen">six stops, one sheet — scroll, the pen does the driving</span>
+    </div>
+    <p class="sec-sub">This is how a day on the ECV round runs: out of the Stockbridge studio in the morning, across the neighbourhoods, and every stop is a job done properly — valet, coating, or the full works. Your car could be the next line on the sheet.</p>
+
+    <div class="round" id="roundStops">
+      <div class="spine" aria-hidden="true">
+        <svg preserveAspectRatio="none" viewBox="0 0 6 100">
+          <path class="track" d="M3,0 L3,100"/>
+          <path class="draw" id="spineDraw" d="M3,0 L3,100"/>
+        </svg>
+      </div>
+
+      <article class="stop">
+        <div class="num"><svg viewBox="0 0 56 56"><circle class="ring" cx="28" cy="28" r="24"/><path class="scribble" d="M10,30 C8,14 24,5 36,8 C50,11 52,28 45,40 C37,52 16,52 10,38"/></svg><b>01</b></div>
+        <div class="card">
+          <div class="txt">
+            <div class="hood">Stockbridge · Comely Bank — base</div>
+            <h3>The sheet gets pinned</h3>
+            <p>The round starts at 40 Comely Bank Row, where ECV Detailing's studio sits. Vans loaded with the latest kit, water on board, the day's stops written up. Whatever condition a car is found in, it leaves in showroom condition — that's the standing order on every sheet.</p>
+          </div>
+          <div class="photo"><img src="assets/stop-stockbridge.jpg" alt="A black Jaguar inside the ECV studio in Stockbridge" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="num"><svg viewBox="0 0 56 56"><circle class="ring" cx="28" cy="28" r="24"/><path class="scribble" d="M10,30 C8,14 24,5 36,8 C50,11 52,28 45,40 C37,52 16,52 10,38"/></svg><b>02</b></div>
+        <div class="card">
+          <div class="txt">
+            <div class="hood">New Town</div>
+            <h3>Ceramic coating, done properly</h3>
+            <p>ECV are ceramic coating and paint correction specialists. On the New Town stop the shine gets locked in — the kind of gloss that turns heads on the crescents and still beads months later.</p>
+          </div>
+          <div class="photo"><img src="assets/stop-newtown.jpg" alt="A classic red Porsche gleaming after paintwork care at ECV" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="num"><svg viewBox="0 0 56 56"><circle class="ring" cx="28" cy="28" r="24"/><path class="scribble" d="M10,30 C8,14 24,5 36,8 C50,11 52,28 45,40 C37,52 16,52 10,38"/></svg><b>03</b></div>
+        <div class="card">
+          <div class="txt">
+            <div class="hood">Leith</div>
+            <h3>The full valet, kerbside</h3>
+            <p>Down to the Shore for a full valet where the car actually lives. Inside and out, top to bottom — and because the van carries its own water and power, all they need from you is the keys and a parking space.</p>
+          </div>
+          <div class="photo tall"><img src="assets/stop-leith.jpg" alt="A dark blue Volkswagen Golf GTI detailed by ECV" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="num"><svg viewBox="0 0 56 56"><circle class="ring" cx="28" cy="28" r="24"/><path class="scribble" d="M10,30 C8,14 24,5 36,8 C50,11 52,28 45,40 C37,52 16,52 10,38"/></svg><b>04</b></div>
+        <div class="card">
+          <div class="txt">
+            <div class="hood">Morningside</div>
+            <h3>The Ultimate package</h3>
+            <p>Some stops get everything on the sheet at once. The Ultimate package is the deep one — the full valet and detailing treatment in a single visit, for cars that have earned it (or badly need it).</p>
+          </div>
+          <div class="photo"><img src="assets/stop-morningside.jpg" alt="A red Volkswagen Polo GTI polished to a deep shine by ECV" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="num"><svg viewBox="0 0 56 56"><circle class="ring" cx="28" cy="28" r="24"/><path class="scribble" d="M10,30 C8,14 24,5 36,8 C50,11 52,28 45,40 C37,52 16,52 10,38"/></svg><b>05</b></div>
+        <div class="card">
+          <div class="txt">
+            <div class="hood">Portobello</div>
+            <h3>At your door, sea air and all</h3>
+            <p>Out along the coast, the round stops at homes and workplaces alike. You don't drive anywhere, queue anywhere, or plug anything in — the detail comes to the car, not the other way round.</p>
+          </div>
+          <div class="photo"><img src="assets/stop-portobello.jpg" alt="A silver BMW valeted by ECV at the customer's home" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="stop">
+        <div class="num"><svg viewBox="0 0 56 56"><circle class="ring" cx="28" cy="28" r="24"/><path class="scribble" d="M10,30 C8,14 24,5 36,8 C50,11 52,28 45,40 C37,52 16,52 10,38"/></svg><b>06</b></div>
+        <div class="card">
+          <div class="txt">
+            <div class="hood">Corstorphine — the finishing pass</div>
+            <h3>Bodywork, trims &amp; mats</h3>
+            <p>Last stops are for the details that make a car feel finished: bodywork attended to, trims dressed, floor mats back to black. Then the pen ticks the sheet, and the round rolls home to Stockbridge.</p>
+          </div>
+          <div class="photo"><img src="assets/stop-detail.jpg" alt="Mirror-like gloss on a black car's flank after an ECV detail" loading="lazy"></div>
+        </div>
+      </article>
+    </div>
+    <p class="photocredit">All photos are ECV Detailing's own, from their Instagram and Facebook. Areas shown are part of the Edinburgh &amp; the Lothians round.</p>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head">
+      <h2>On the sheet</h2>
+      <span class="pen">everything the round can do for a car</span>
+    </div>
+    <p class="sec-sub">The full list of what ECV Detailing offers, mobile across Edinburgh and the Lothians or at the Stockbridge studio.</p>
+    <div class="sheet">
+      <div class="row"><span class="no">S/01</span><span class="nm">Initial consultation</span><span class="ds">start here — they assess the car</span></div>
+      <div class="row"><span class="no">S/02</span><span class="nm">Valet</span><span class="ds">the full inside &amp; out clean</span></div>
+      <div class="row"><span class="no">S/03</span><span class="nm">Ceramic coating</span><span class="ds">specialists — gloss locked in</span></div>
+      <div class="row"><span class="no">S/04</span><span class="nm">Ultimate package</span><span class="ds">everything, one visit</span></div>
+      <div class="row"><span class="no">S/05</span><span class="nm">Bodywork</span><span class="ds">paintwork care &amp; correction</span></div>
+      <div class="row"><span class="no">S/06</span><span class="nm">Floor mats</span><span class="ds">back to black</span></div>
+      <div class="row"><span class="no">S/07</span><span class="nm">Trims</span><span class="ds">dressed &amp; finished</span></div>
+      <div class="row"><span class="no">S/08</span><span class="nm">Gift vouchers</span><span class="ds">a detail, gifted</span></div>
+    </div>
+    <div class="detail-duo">
+      <figure>
+        <img src="assets/detail-wheel.jpg" alt="Close-up of a spotless alloy wheel and red brake caliper after detailing" loading="lazy">
+        <figcaption>The finishing details — wheels, callipers, the lot.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/stop-detail.jpg" alt="Deep reflective gloss across a black car's bodywork" loading="lazy">
+        <figcaption>That reflection is the whole point.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book">
+    <div class="book">
+      <h2>Get on the sheet</h2>
+      <span class="pen">add your stop to the round — it takes twenty seconds</span>
+      <p class="intro">Pick a service, tell us where the car will be, and choose a day. You'll get a round sheet entry number, and your stop goes straight to ECV on WhatsApp — no accounts, no forms lost in an inbox.</p>
+      <form id="bookForm" novalidate>
+        <div class="frow">
+          <label>Service
+            <select id="fService" required>
+              <option value="Initial consultation">Initial consultation</option>
+              <option value="Valet" selected>Valet</option>
+              <option value="Ceramic coating">Ceramic coating</option>
+              <option value="Ultimate package">Ultimate package</option>
+              <option value="Bodywork">Bodywork</option>
+              <option value="Floor mats">Floor mats</option>
+              <option value="Trims">Trims</option>
+              <option value="Gift vouchers">Gift vouchers</option>
+            </select>
+          </label>
+          <label>Where's the car?
+            <select id="fArea" required>
+              <option value="Stockbridge / Comely Bank">Stockbridge / Comely Bank</option>
+              <option value="New Town">New Town</option>
+              <option value="Leith" selected>Leith</option>
+              <option value="Morningside">Morningside</option>
+              <option value="Bruntsfield">Bruntsfield</option>
+              <option value="Portobello">Portobello</option>
+              <option value="Corstorphine">Corstorphine</option>
+              <option value="Cramond">Cramond</option>
+              <option value="Murrayfield">Murrayfield</option>
+              <option value="Elsewhere in the Lothians">Elsewhere in the Lothians</option>
+              <option value="__out">Outside Edinburgh &amp; the Lothians</option>
+            </select>
+          </label>
+        </div>
+        <div class="area-note" id="areaNote">
+          <b>The round doesn't reach that far — yet.</b> ECV's round covers Edinburgh and the Lothians. If the car is outside the round, the studio in Stockbridge is your best bet — or call them and ask: <a href="tel:+447864859830"><b>07864 859830</b></a>.
+        </div>
+        <div class="frow">
+          <label>Day
+            <select id="fDay" required>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday" selected>Friday</option>
+              <option value="Saturday">Saturday (morning round)</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </label>
+          <label>Your name
+            <input type="text" id="fName" placeholder="e.g. Alex from Leith" autocomplete="name">
+          </label>
+        </div>
+        <div class="area-note" id="dayNote">
+          <b>Sundays the round rests.</b> ECV is closed on Sundays — pick a weekday (or the Saturday morning round) and the sheet is yours.
+        </div>
+        <button class="btn big" type="submit">Write my stop on the sheet →</button>
+
+        <div class="ticket" id="ticket" aria-live="polite">
+          <div class="t-head"><b id="tNo">ROUND SHEET ENTRY № ECV-000</b><span>pen's still wet ✓</span></div>
+          <dl>
+            <dt>Service</dt><dd id="tService">—</dd>
+            <dt>Stop</dt><dd id="tArea">—</dd>
+            <dt>Day</dt><dd id="tDay">—</dd>
+            <dt>Name</dt><dd id="tName">—</dd>
+          </dl>
+          <div class="t-actions">
+            <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Send my stop on WhatsApp</a>
+            <a class="btn tel" href="tel:+447864859830">☎ Or call 07864 859830</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- HOURS / VISIT -->
+  <section id="visit">
+    <div class="sec-head">
+      <h2>Hours &amp; the studio</h2>
+      <span class="pen">when the pen is moving</span>
+    </div>
+    <div class="visit">
+      <div class="vcard">
+        <h3>Round hours</h3>
+        <div class="row"><b>Monday – Friday</b><span>09:00 – 17:00</span></div>
+        <div class="row"><b>Saturday</b><span>09:00 – 12:00</span></div>
+        <div class="row"><b>Sunday</b><span class="closed">Closed — the round rests</span></div>
+      </div>
+      <div class="vcard">
+        <h3>Base &amp; studio</h3>
+        <p class="big">40 Comely Bank Row,<br>Edinburgh EH4 1EA</p>
+        <p style="margin-top:10px">Mobile service across <b>Edinburgh and the Lothians</b>, in partnership with the ECV Detailing Studio in Stockbridge.</p>
+        <p style="margin-top:10px">📸 <a href="https://www.instagram.com/ecvdetailing" target="_blank" rel="noopener">@ecvdetailing on Instagram</a><br>☎ <a href="tel:+447864859830">+44 7864 859830</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="notice2">Unofficial preview concept — made by Amity Luna Studio to show ECV Detailing what's possible. Not the business's official website. Facts and photos are ECV Detailing's own, checked 20 December 2026.</p>
+    <p class="credit">— drawn up on the round sheet, by Amity Luna Studio</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- route spine drawn on scroll (GSAP ScrollTrigger, shelf engine) ---- */
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    var draw = document.getElementById("spineDraw");
+    if (draw) {
+      var len = draw.getTotalLength();
+      draw.style.strokeDasharray = len;
+      if (reduced) {
+        draw.style.strokeDashoffset = 0;
+      } else {
+        draw.style.strokeDashoffset = len;
+        gsap.to(draw, {
+          strokeDashoffset: 0, ease: "none",
+          scrollTrigger: { trigger: "#roundStops", start: "top 78%", end: "bottom 55%", scrub: 0.4 }
+        });
+      }
+    }
+    /* stops: tick the pen circle + settle the card in */
+    gsap.utils.toArray(".stop").forEach(function(stop){
+      ScrollTrigger.create({
+        trigger: stop, start: "top 72%",
+        onEnter: function(){ stop.classList.add("done"); },
+        onLeaveBack: function(){ stop.classList.remove("done"); }
+      });
+      if (reduced) {
+        gsap.set(stop, { opacity: 1, y: 0 });
+      } else {
+        gsap.to(stop, {
+          opacity: 1, y: 0, duration: 0.7, ease: "power2.out",
+          scrollTrigger: { trigger: stop, start: "top 82%" }
+        });
+      }
+    });
+  } else {
+    document.querySelectorAll(".stop").forEach(function(s){
+      s.style.opacity = 1; s.style.transform = "none"; s.classList.add("done");
+    });
+  }
+
+  /* ---- booking: round sheet entry -> WhatsApp ---- */
+  var area = document.getElementById("fArea"),
+      day  = document.getElementById("fDay"),
+      areaNote = document.getElementById("areaNote"),
+      dayNote  = document.getElementById("dayNote"),
+      ticket   = document.getElementById("ticket");
+
+  function refreshNotes(){
+    areaNote.classList.toggle("show", area.value === "__out");
+    dayNote.classList.toggle("show", day.value === "Sunday");
+    ticket.classList.remove("show");
+  }
+  area.addEventListener("change", refreshNotes);
+  day.addEventListener("change", refreshNotes);
+
+  document.getElementById("bookForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var service = document.getElementById("fService").value;
+    var name = document.getElementById("fName").value.trim();
+    if (area.value === "__out") { areaNote.classList.add("show"); areaNote.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"}); return; }
+    if (day.value === "Sunday") { dayNote.classList.add("show"); dayNote.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"}); return; }
+
+    var seed = (service + area.value + day.value + name).split("").reduce(function(a,c){ return a + c.charCodeAt(0); }, 0);
+    var no = "ECV-" + (100 + (seed % 900));
+    document.getElementById("tNo").textContent = "ROUND SHEET ENTRY № " + no;
+    document.getElementById("tService").textContent = service;
+    document.getElementById("tArea").textContent = area.value;
+    document.getElementById("tDay").textContent = day.value;
+    document.getElementById("tName").textContent = name || "—";
+
+    var msg = "Hi ECV Detailing — I'd like a stop on the round.\n" +
+              "Round sheet entry № " + no + "\n" +
+              "Service: " + service + "\n" +
+              "Area: " + area.value + "\n" +
+              "Day: " + day.value + "\n" +
+              (name ? "Name: " + name + "\n" : "") +
+              "(via the preview site)";
+    document.getElementById("waBtn").href = "https://wa.me/447864859830?text=" + encodeURIComponent(msg);
+    ticket.classList.add("show");
+    ticket.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  });
+})();
+</script>
+</body>
+</html>
